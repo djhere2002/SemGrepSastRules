@@ -1,0 +1,18 @@
+rules:
+- id: UseofExcessiveAWSPermissions
+  patterns:
+  - pattern-either:
+      - pattern: 'Resource: "*"'
+      - pattern: "resources: ['*']"
+      - pattern: 'resource: "*"'
+      - pattern: "Resources: ['*']"
+  message: Detected a Excessive Access for AWS Resources.Please check in code file
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-284: Improper Access Control"
+      confidence: MEDIUM
+      likelihood: LOW
+      impact: MEDIUM
+      subcategory: vuln

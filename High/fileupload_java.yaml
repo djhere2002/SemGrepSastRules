@@ -1,0 +1,18 @@
+rules:
+  - id: FileUploadJava
+    languages:
+      - java
+    pattern-either:
+        - pattern: request.getPart(...)
+        - pattern: new FileOutputStream(...)
+        - pattern: request.getParts(...)
+    message: This part of code seems to be using file uploading functionality. It is recommended to review this code for insecure file upload vulnerability
+      such as 1. Filesize check 2. File extension check 3. Mimetype check
+    severity: WARNING
+    metadata:
+      category: security
+      cwe: "CWE-434: Unrestricted Upload of File with Dangerous Type"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln

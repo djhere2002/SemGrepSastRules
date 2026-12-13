@@ -1,0 +1,67 @@
+rules:
+  - id: logforging
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.Debug
+          - pattern: $LOG.Error
+          - pattern: $LOG.Fatal
+          - pattern: $LOG.Information
+          - pattern: $LOG.Verbose
+          - pattern: $LOG.Warning
+          - pattern: $LOG.LogCritical
+          - pattern: $LOG.LogDebug
+          - pattern: $LOG.LogError
+          - pattern: $LOG.LogInformation
+          - pattern: $LOG.LogTrace
+          - pattern: $LOG.LogWarning
+          - pattern: $LOG.Info
+          - pattern: $LOG.info
+          - pattern: $LOG.Trace
+          - pattern: $LOG.Warn
+          - pattern: $LOG.error
+          - pattern: $LOG.debug
+          - pattern: $LOG.trace
+          - pattern: $LOG.warn
+      - pattern-not-inside: $LOG.error("...")
+      - pattern-not-inside: $LOG.error("...", e)
+      - pattern-not-inside: $LOG.Debug("...")
+      - pattern-not-inside: $LOG.Debug("...", e)
+      - pattern-not-inside: $LOG.debug("...", e)
+      - pattern-not-inside: $LOG.Error("...")
+      - pattern-not-inside: $LOG.Fatal("...")
+      - pattern-not-inside: $LOG.Information("...")
+      - pattern-not-inside: $LOG.Verbose("...")
+      - pattern-not-inside: $LOG.Warning("...")
+      - pattern-not-inside: $LOG.LogCritical("...")
+      - pattern-not-inside: $LOG.LogDebug("...")
+      - pattern-not-inside: $LOG.LogError("...")
+      - pattern-not-inside: $LOG.LogInformation("...")
+      - pattern-not-inside: $LOG.LogTrace("...")
+      - pattern-not-inside: $LOG.LogWarning("...")
+      - pattern-not-inside: $LOG.Info("...")
+      - pattern-not-inside: $LOG.info("...")
+      - pattern-not-inside: $LOG.Info("...", e)
+      - pattern-not-inside: $LOG.info("...", e)
+      - pattern-not-inside: $LOG.Warn("...", e)
+      - pattern-not-inside: $LOG.warn("...", e)
+      - pattern-not-inside: $LOG.error("...")
+      - pattern-not-inside: $LOG.debug("...")
+      - pattern-not-inside: $LOG.Trace("...")
+      - pattern-not-inside: $LOG.Warn("...")
+      - pattern-not-inside: $LOG.warn("...")
+
+      - metavariable-regex:
+          metavariable: $LOG
+          regex: (LOG|log|Log|Logger|logger)
+    message: The App does not neutralize or incorrectly neutralizes output that is
+      written to logs
+    languages:
+      - generic
+    severity: WARNING
+    metadata:
+      category: security
+      cwe: "CWE-117: Improper Output Neutralization for Logs"
+      confidence: MEDIUM
+      likelihood: LOW
+      impact: LOW
+      subcategory: vuln

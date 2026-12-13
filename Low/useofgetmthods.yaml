@@ -1,0 +1,18 @@
+rules:
+- id: UseofRandom
+  pattern-either:
+      - pattern: request.get(...)
+      - pattern: Request.getparam(...)
+      - pattern: Request.GetParam(...)
+      - pattern: Request.Getparam(...)
+      - pattern: setRequestMethod("GET");
+  message: Detected a use of get method being used in application.Please check if the get method is used to send data
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-598:Information Leak Through Query Strings in GET Request"
+      confidence: HIGH
+      likelihood: HIGH
+      impact: MEDIUM
+      subcategory: vuln

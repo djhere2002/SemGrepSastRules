@@ -1,0 +1,21 @@
+rules:
+- id: session-trustboundary-voilation1
+  patterns:
+  - pattern-either:
+      - pattern: $S.add(...)
+      - pattern: $S.set(...)
+      - pattern: $S.add
+      - pattern: $S.set
+  - metavariable-regex:
+      metavariable: $S
+      regex: (Session|session|SESSION)
+  message: Detected a trust boundary voilation.
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-501: trustboundary"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: MEDIUM
+      subcategory: vuln

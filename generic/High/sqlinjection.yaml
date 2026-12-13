@@ -1,0 +1,51 @@
+rules:
+- id: SqlInjection
+  message: >-
+    Detected a formatted string in a SQL statement. This could lead to SQL
+    injection if variables in the SQL statement are not properly sanitized.
+  languages: [generic]
+  severity: WARNING
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            String $X = $a + $b;
+            ...
+        - pattern-inside: |
+            String $X = String.format(...);
+            ...
+        - pattern-inside: |
+            $VAL $FUNC(...,String $X,...) {
+              ...
+            }
+      - pattern-not-inside: |
+          String $X = "..." + "...";
+          ...
+      - pattern: $S.$METHOD($X,...)
+    - pattern: |
+        $S.$METHOD(String.format(...),...);
+    - pattern: |
+        $S.$METHOD($a + $b,...);
+  - pattern-either:
+    - pattern-inside: |
+        *.sql.Statement $S = ...;
+        ...
+    - pattern-inside: |
+        $TYPE $FUNC(...,java.sql.Statement $S,...) {
+          ...
+        }  
+  - pattern-not: |
+      $S.$METHOD("..." + "...",...);
+  - metavariable-regex:
+      metavariable: $METHOD
+      regex: ^(executeQuery|execute|executeUpdate|executeLargeUpdate|addBatch|nativeSQL|query|update|delete|insert|command|cmd|Select|select|SELECT|exec|sp_)$
+  metadata:
+    cwe:
+    - "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+    category: security
+    subcategory:
+    - audit
+    likelihood: LOW
+    impact: HIGH
+    confidence: LOW

@@ -1,0 +1,28 @@
+rules:
+- id: Open-Redirection
+  languages: [generic]
+  patterns:
+    - pattern-either:
+        - pattern: flask.redirect(...)
+        - pattern: flask.request(...)
+        - pattern: HttpClient.execute(...)
+        - pattern: requests.get(...)
+        - pattern: urllib.request.urlopen(...)
+        - pattern: requests.post(...)
+        - pattern: http.client.HTTPConnection.request(...)
+        - pattern: URL.openConnection()
+        - pattern: |
+              $RETURN $METHOD(...,String $VAR, ...) {
+                ...
+                URL $URL = new URL($VAR);
+                ...
+              }
+  message: Open Redirection
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-601: URL Redirection to Untrusted Site ('Open Redirect')"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln

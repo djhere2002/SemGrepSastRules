@@ -1,0 +1,24 @@
+rules:
+  - id: DetecteduseofOldTLsVersions
+    paths:
+     exclude:
+     - '*.wsdl*'
+     - '*.xsd*'  
+     - '/*test*/'
+     - '*tst*'
+     - '*Test*'
+    patterns:
+      - pattern-either:
+        - pattern-regex: (?i)tls(1\.1|1\.0)
+        - pattern-regex: (?i)ssl(1\.0|2\.0|3\.0)
+    message: Detected a possible use of old Version of SSL/TLS, Please check
+    languages: [generic]
+    severity: WARNING
+    metadata:
+      category: security
+      cwe: "CWE-757: Selection of Less-Secure Algorithm During Negotiation"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln
+

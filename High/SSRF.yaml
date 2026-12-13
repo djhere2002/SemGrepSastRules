@@ -1,0 +1,28 @@
+rules:
+- id: SSRF
+  languages:
+    - java
+  patterns:
+    - pattern-either:
+        - pattern: URL.openConnection(...)
+        - pattern: HttpClient.execute(...)
+        - pattern: urllib.request.urlopen(...)
+        - pattern: http.client.HTTPConnection.request(...)
+        - pattern: requests.get(...)
+        - pattern: requests.post(...)
+        - pattern: |
+              $RETURN $METHOD(...,String $VAR, ...) {
+                ...
+                URL $URL = new URL($VAR);
+                ...
+              }
+    - pattern-not: $URL = new URL("...");
+  message: Server-Side Request Forgery
+  severity: ERROR
+  metadata:
+      category: security
+      cwe: "CWE-918: Server-Side Request Forgery"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln

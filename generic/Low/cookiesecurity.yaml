@@ -1,0 +1,29 @@
+rules:
+- id: cookie-security
+  patterns:
+  - pattern: |
+      $COOKIE = new Cookie(...);
+  - pattern-not-inside: |
+      $COOKIE = new Cookie(...);
+      ...
+      $COOKIE.setSecure(true);
+      $COOKIE.setHttpOnly(true);
+  message: >-
+    `setSecure`,setHttpOnly not set to true.
+    This ensures that the cookie is sent only over HTTPS to prevent cross-site scripting attacks and secure flag missing for cookie
+  metadata:
+    vulnerability: Insecure Transport
+    owasp:
+    - A03:2017 - Sensitive Data Exposure
+    - A02:2021 - Cryptographic Failures
+    cwe:
+    - 'CWE-319: Cleartext Transmission of Sensitive Information'
+    category: security
+    subcategory:
+    - audit
+    likelihood: LOW
+    impact: LOW
+    confidence: LOW
+  languages:
+  - generic
+  severity: WARNING

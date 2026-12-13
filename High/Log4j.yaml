@@ -1,0 +1,23 @@
+rules:
+- id: Useofvulnerablelogforging
+  patterns:
+  - pattern: Log4J
+  - pattern: log4j
+  - pattern-not: |
+      Log4J.Log4J2
+  - pattern-not: |
+      log4j.Log4J2 
+  - pattern-not: |
+      log4j.Log4j2 
+  message: Use of Log4j library detected Please check if it is using the vulnerable version
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CVE-2021-44228"
+      confidence: MEDIUM
+      likelihood: LOW
+      impact: MEDIUM
+      subcategory: vuln
+
+

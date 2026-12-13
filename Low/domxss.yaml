@@ -1,0 +1,46 @@
+rules:
+- id: DomXssCheck
+  languages: [generic]
+  patterns:
+    - pattern-either:
+        - pattern-inside: |
+            Response.$Method
+        - pattern-inside: |
+            output.$Method
+        - pattern-inside: |
+            OutputStream.$Method
+        - pattern-inside: |
+            PrintWriter.$Method
+        - pattern-inside: |
+            ServletOutputStream.$Method
+        - pattern-inside: |
+             $METHOD
+    - pattern: |
+        document.$F    
+    - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(write|print|println)$
+    - metavariable-regex:
+          metavariable: $F
+          regex: (location|cookie|url|path|domain)?
+  metadata:
+    cwe:
+      - "CWE-79: Improper Neutralization of Input During Web Page Generation
+        ('Cross-site Scripting')"
+    category: security
+    subcategory:
+      - audit
+    likelihood: LOW
+    impact: HIGH
+    confidence: LOW
+  severity: WARNING
+  message: Detected a request with potential DOM value going to the response, which may expose this application to cross-site
+      scripting (XSS) vulnerabilities.
+
+
+
+
+
+             
+   
+  

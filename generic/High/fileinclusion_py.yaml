@@ -1,0 +1,19 @@
+rules:
+    - id: FileInclusionPy
+      languages:
+        - python
+      pattern-either:
+        - pattern: $OBJECT.read()
+        - pattern: $OBJECT.readline()
+        - pattern: $OBJECT.readlines()
+      message: File handling operations detected there is a possibility of file
+        inclusion vulnerability.
+      severity: WARNING
+      metadata:
+        category: security
+        cwe: "CWE-73: External Control of File Name or Path"
+        confidence: MEDIUM
+        likelihood: MEDIUM
+        impact: HIGH
+        subcategory: vuln
+  

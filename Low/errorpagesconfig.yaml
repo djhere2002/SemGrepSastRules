@@ -1,0 +1,22 @@
+rules:
+- id: ErrorPagesCheck
+  paths:
+    include:
+    - '*web.config*'
+    - '*web.xml*'
+    - '*settings.py*'
+  patterns:
+      - pattern: 404.html
+      - pattern: error.html
+      - pattern: 501.html
+      - pattern: 502.html
+  message: Detected a use of Error pages.If they have the pages configured then it is not an issue
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "Use of Error pages"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: MEDIUM
+      subcategory: vuln

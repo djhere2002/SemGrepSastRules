@@ -1,0 +1,22 @@
+rules:
+- id: Insecure-Deserialization
+  languages: [generic]
+  patterns:
+    - pattern-either:
+        - pattern: readObject(...)
+        - pattern: pickle.load(...)
+        - pattern: cPickle.load(...)
+        - pattern: pickle.loads(...)
+        - pattern: cPickle.loads(...)
+        - pattern: unpickle(...)
+        - pattern: ObjectInputStream(...)
+        - pattern: java.io.ObjectInputStream.readObject(...)
+  message: Insecure Deserialization
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln

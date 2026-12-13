@@ -1,0 +1,19 @@
+rules:
+    - id: RedirectForwardTS
+      languages:
+        - typescript
+      pattern-either:
+          - pattern: window.location.href(...)
+          - pattern: window.location.replace(...)
+          - pattern: useNavigate
+          - pattern-regex:  "statusCode: 302"
+      message: Redirect/Forward functions detected. Please check it for open redirection and forward vulnerabilities.
+      severity: WARNING
+      metadata:
+        category: security
+        cwe: "CWE-601: URL Redirection to Untrusted Site ('Open Redirect')"
+        confidence: MEDIUM
+        likelihood: MEDIUM
+        impact: HIGH
+        subcategory: vuln
+  

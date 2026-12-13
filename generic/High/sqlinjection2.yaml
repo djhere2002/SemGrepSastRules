@@ -1,0 +1,20 @@
+rules:
+- id: SQLInjection
+  patterns:
+  - pattern-either:
+      - pattern-inside: |
+            (String $SQL) = "$SQLSTR" + ...;  
+      - pattern: $PATH.$SQLCMD(..., $SQL, ...);  
+  - metavariable-regex:
+      metavariable: $SQLSTR
+      regex: (?i)(^SELECT.* | ^INSERT.* | ^UPDATE.*| ^DELETE.*|^EXEC*|^sp_*)
+  message: Detected a possible sql injection , Please check
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-89:Improper Neutralization of Special Elements used in an SQL Command "
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln

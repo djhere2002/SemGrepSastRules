@@ -1,0 +1,33 @@
+rules:
+- id: checkforsessionfixation
+  patterns:
+    - pattern-inside: |
+         $Method(...){
+
+          .....
+         }
+    - pattern: |
+       session_create_id
+    - pattern: |
+       CreateSessionID
+    - pattern: | 
+        sessionid
+    - pattern: | 
+        newtoken
+    - pattern: | 
+        token        
+    - metavariable-regex:
+          metavariable: $Method
+          regex: (postlogin|login|authentication|authenticate)?
+  message: Use of New Session Id detected ,so it is not an issue , But a Check for session id generation
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CVE-384"
+      confidence: MEDIUM
+      likelihood: LOW
+      impact: MEDIUM
+      subcategory: vuln
+
+

@@ -1,0 +1,18 @@
+rules:
+    - id: RedirectForwardPY
+      languages:
+        - python
+      pattern-either:
+          - pattern: $OBJECT["statusCode"] = 302
+          - pattern: redirect
+      message: Redirect/Forward functions detected. Please check it for open redirection and forward vulnerabilities.
+      severity: WARNING
+      metadata:
+        category: security
+        cwe: "CWE-601: URL Redirection to Untrusted Site ('Open Redirect')"
+        confidence: MEDIUM
+        likelihood: MEDIUM
+        impact: HIGH
+        subcategory: vuln
+  
+

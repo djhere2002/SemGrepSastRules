@@ -1,0 +1,18 @@
+rules:
+  - id: FileInclusionTS
+    languages:
+      - typescript
+    pattern-either:
+      - pattern: readFileSync(...)
+      - pattern: $OBJECT.readFile(...)
+      - pattern: $OBJECT.createWriteStream(...)
+    message: File handling operations detected there is a possibility of file
+      inclusion vulnerability.
+    severity: WARNING
+    metadata:
+      category: security
+      cwe: "CWE-73: External Control of File Name or Path"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln

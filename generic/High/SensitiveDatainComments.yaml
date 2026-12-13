@@ -1,0 +1,43 @@
+rules:
+  - id: SensitiveDataincomments
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              /*
+              ...
+              */
+          - pattern-inside: |
+              #
+              ...
+          - pattern-inside: |
+              ”' ”' 
+              ...
+      - pattern-not-inside: |
+                ## 
+                ... 
+      - pattern-either:         
+        - pattern: host
+        - pattern: developer
+        - pattern: username
+        - pattern: ipaddress
+        - pattern: ip-address
+        - pattern: password
+        - pattern: apikey=
+        - pattern: key=
+        - pattern: apikey =
+        - pattern: key =
+        - pattern: authtoken
+        - pattern: token
+            
+    message: Detected a secret key/sensitive data in code.Please check if there is
+      sensitive data
+    languages:
+      - generic
+    severity: WARNING
+    metadata:
+      category: security
+      cwe: "CWE-798: Use of Hard-coded Credentials,sensitive details"
+      confidence: MEDIUM
+      likelihood: LOW
+      impact: MEDIUM
+      subcategory: vuln

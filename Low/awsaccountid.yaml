@@ -1,0 +1,43 @@
+rules:
+  - id: detected-aws-account-id
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $ACCOUNT_ID = $SECRET
+          - pattern: |
+              $ACCOUNT_ID : $SECRET
+          - pattern: |
+              $ACCOUNT_ID => $SECRET
+          - pattern: |
+              $ACCOUNT_ID = "$SECRET"
+          - pattern: |
+              $ACCOUNT_ID : "$SECRET"
+          - pattern: |
+              $ACCOUNT_ID => "$SECRET"
+          - pattern: |
+              "$ACCOUNT_ID" = "$SECRET"
+          - pattern: |
+              "$ACCOUNT_ID" : "$SECRET"
+          - pattern: |
+              "$ACCOUNT_ID" => "$SECRET"
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: ^((?!(12345|0000).*)[0-9]{12})$
+      - metavariable-regex:
+          metavariable: $ACCOUNT_ID
+          regex: (AWS|aws|Aws)?_?(ACCOUNT|account|Account)_?(ID|id|Id)?("|')?
+    message: AWS Account ID detected. This is a sensitive credential and should not
+      be hardcoded here. Instead, read the value from an AWS Secret manager
+    severity: WARNING
+    languages:
+      [generic]
+    metadata:
+      cwe:
+        - "CWE-798: Use of Hard-coded Credentials"
+      category: security
+      confidence: LOW
+      subcategory:
+        - audit
+      likelihood: LOW
+      impact: HIGH
+    

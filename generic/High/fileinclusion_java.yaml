@@ -1,0 +1,23 @@
+rules:
+    - id: FileInclusionJava
+      languages:
+        - java
+      pattern-either:
+          - pattern: new RemoteSession(...)
+          - pattern: new RemoteInputStream(...)
+          - pattern: new RemoteFile(...)
+          - pattern: new File(...)
+          - pattern: FileInputStream(...)
+          - pattern: new BufferedInputStream(...)
+          - pattern: $OBJECT.read(...)
+      message:  File handling operations detected there is a possibility of file inclusion vulnerability.
+      severity: WARNING
+      metadata:
+        category: security
+        cwe: "CWE-73: External Control of File Name or Path"
+        confidence: MEDIUM
+        likelihood: MEDIUM
+        impact: HIGH
+        subcategory: vuln
+  
+

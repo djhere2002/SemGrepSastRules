@@ -1,0 +1,32 @@
+rules:
+- id: Useofinsecureprotocols
+  paths:
+    exclude:
+    - '*.wsdl*'
+    - '*.xsd*'  
+    - '/*test*/'
+    - '*tst*'
+    - '*Test*'
+    - '*style*'
+    - '*Style*'
+    - '*STYLE*'
+    - '*.md'
+    - '*.rb'
+    - '*.html'
+  patterns:
+  - pattern-either:
+      - pattern: http://
+      - pattern: :80/
+      - pattern: ftp://
+      - pattern: ssh
+      - pattern: = 80;
+  message: Detected a use of insecure protocol in code 
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-319: Cleartext Transmission of Sensitive Information"
+      confidence: MEDIUM
+      likelihood: LOW
+      impact: MEDIUM
+      subcategory: vuln

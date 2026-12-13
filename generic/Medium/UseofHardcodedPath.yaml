@@ -1,0 +1,25 @@
+rules:
+- id: UseofHardcodedPath-InternalIP
+  patterns:
+  - pattern: Path=
+  - pattern: path=
+  - pattern: serverpath=
+  - pattern: c:\
+  - pattern: connection=
+  - pattern: "192."
+  - pattern: "10."
+  - pattern: connectionstring
+  - pattern: ipaddress
+     
+  message: Use of Hardcoded Path detected Please check if it is Having Real hardcoded path
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CVE-2021-44228"
+      confidence: MEDIUM
+      likelihood: LOW
+      impact: MEDIUM
+      subcategory: vuln
+
+

@@ -1,0 +1,29 @@
+rules:
+  - id: UseofRandom
+    paths:
+      exclude:
+      - '*test*'
+      - '*tst*'
+      - '*Test*'
+    patterns:
+      - pattern-either:
+          - pattern: Random
+          - pattern: randint
+          - pattern: nextint
+          - pattern: Math.Random
+          - pattern: random
+          - pattern: rand$
+          - pattern: .randomUUID
+      - pattern-not: SecureRandom
+    message: Detected a use of Random method being used in application.Please check
+      if the  method is used to generate any random toekns
+    languages:
+      - generic
+    severity: WARNING
+    metadata:
+      category: security
+      cwe: "CWE-330: Use of Insufficiently Random Values"
+      confidence: HIGH
+      likelihood: HIGH
+      impact: MEDIUM
+      subcategory: vuln

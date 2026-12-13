@@ -1,0 +1,40 @@
+rules:
+- id: ReflectedXssCheck
+  languages: [generic]
+  message: Detected a request with potential user-input going into a OutputStream
+      or Writer object, which may expose this application to cross-site
+      scripting (XSS) vulnerabilities.
+  severity: WARNING
+  metadata:
+    likelihood: HIGH
+    impact: HIGH
+    confidence: MEDIUM
+    category: security
+    cwe:
+      - "CWE-79: Improper Neutralization of Input During Web Page Generation
+        ('Cross-site Scripting')"
+    subcategory:
+      - audit
+ 
+  patterns:
+      - pattern-either:
+          - pattern: 
+                (HttpServletResponse
+                $RESPONSE).getOutputStream(...).$WRITE(...)
+          - pattern: |
+                (java.io.PrintWriter $WRITER).$WRITE(...)
+          - pattern: |
+                (PrintWriter $WRITER).$WRITE(...)
+          - pattern: |
+                (javax.servlet.ServletOutputStream $WRITER).$WRITE(...)
+          - pattern: |
+                (ServletOutputStream $WRITER).$WRITE(...)
+          - pattern: |
+                (java.io.OutputStream $WRITER).$WRITE(...)
+          - pattern: |
+                (OutputStream $WRITER).$WRITE(...)
+          - pattern: |
+                Response.$WRITE(...)
+      - metavariable-regex:
+          metavariable: $WRITE
+          regex: ^(write|print|println|outputstream|streamwriter)$

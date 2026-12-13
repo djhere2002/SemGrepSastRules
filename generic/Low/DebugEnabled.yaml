@@ -1,0 +1,36 @@
+rules:
+  - id: Debug_Enabled
+    paths:
+      exclude:
+        - '*test*'
+    patterns:
+      - pattern-either:
+          - pattern: <compilation ... debug = "true" ... />
+          - pattern: DEBUG=true;
+          - pattern: debug=true  
+          - pattern: level="DEBUG"  
+          - pattern: level="WIRE" 
+          - pattern: WIRE=true;
+          - pattern: wire=true 
+          - pattern: <compilation ... wire = "true" ... />
+    message: |
+      Applications built with `debug` or `wire` set to true in production may leak debug information to attackers. 
+      Debug mode also affects performance and reliability. 
+      Set `debug` to `false` or remove it from `<compilation ... />`
+    severity: WARNING
+    metadata:
+      likelihood: LOW
+      impact: LOW
+      confidence: LOW
+      category: security
+      cwe:
+        - CWE-489: Active Debug Code
+      owasp:
+        - A05:2021 - Security Misconfiguration
+      references:
+        - https://web.archive.org/web/20190919105353/https://blogs.msdn.microsoft.com/prashant_upadhyay/2011/07/14/why-debugfalse-in-asp-net-applications-in-production-environment/
+        - https://msdn.microsoft.com/en-us/library/e8z01xdh.aspx
+      subcategory:
+        - audit
+    languages: 
+      - generic

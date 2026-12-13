@@ -1,0 +1,21 @@
+rules:
+- id: XML-External-Entity-Reference
+  languages: [generic]
+  patterns:
+  - pattern-either:
+      - pattern: $X.$Y
+  - metavariable-regex:
+        metavariable: $X
+        regex: (DocumentBuilder|SAXReader|XMLReader|XMLInputFactory) 
+  - metavariable-regex:
+        metavariable: $Y
+        regex: (parse|read|createXMLStreamReader|createXMLInputSource|createXMLEventReader) 
+  message: XML External Entity Reference
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-611: Improper Restriction of XML External Entity Reference"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln

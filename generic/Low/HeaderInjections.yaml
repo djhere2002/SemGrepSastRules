@@ -1,0 +1,19 @@
+rules:
+- id: HeaderInjection-Splitting
+  patterns:
+  - pattern-either:
+      - pattern:  Response.$F
+      - pattern:  response.$F
+  - metavariable-regex:
+        metavariable: $F
+        regex: (addHeader|AddHeader|add|add|addheader) 
+  message: Detected a possible Header injection , Please check
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-644:Improper Neutralization of HTTP Headers for Scripting Syntax"
+      confidence: MEDIUM
+      likelihood: MEDIUM
+      impact: HIGH
+      subcategory: vuln

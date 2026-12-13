@@ -1,0 +1,18 @@
+rules:
+- id: session-expiration
+  pattern-either:
+      - pattern: timeout=
+      - pattern: duration=
+      - pattern: $xsecs
+      - pattern: $xmillsecs"
+      - pattern: expiration=   
+  message: Detected a session timeout keyword.Please check if session timeout value is set to acceptable limit
+  languages: [generic]
+  severity: WARNING
+  metadata: 
+      category: security
+      cwe: "CWE-613: Insufficient session expiration"
+      confidence: MEDIUM
+      likelihood: LOW
+      impact: MEDIUM
+      subcategory: vuln

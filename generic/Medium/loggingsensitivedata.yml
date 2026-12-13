@@ -1,0 +1,22 @@
+rules:
+  - id: detect-sensitive-data-logging
+    pattern-either:
+      - pattern: $LOG.$LEVEL(f"...{$SENSITIVE}...", ...)
+      - pattern: $LOG.$LEVEL("...{}...".format($SENSITIVE), ...)
+      - pattern: $LOG.$LEVEL("..." + $SENSITIVE + "...", ...)
+      - pattern: $LOG.$LEVEL(`...${$SENSITIVE}...`, ...)
+    where:
+      - metavariable-regex:
+          metavariable: $LOG
+          regex: (?i)(log|logger|Log|LOG)
+      - metavariable-regex:
+          metavariable: $LEVEL
+          regex: (debug|info|warn(ing)?|error|critical|fatal)
+      - metavariable-regex:
+          metavariable: $SENSITIVE
+          regex: (?i)(password|token|key|secret|credential|ssn|credit.?card|account.?number|email|phone|name|birthdate|social.?security|request)
+    message: "Sensitive data detected in log message"
+    severity: WARNING
+    languages: [generic]
+
+    

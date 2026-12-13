@@ -1,0 +1,39 @@
+rules:
+  - id: InformationLeakage
+    patterns:
+      - pattern-either:
+          - pattern: |
+              stacktrace
+          - pattern: |
+              e.message
+          - pattern: |
+              ex.message
+          - pattern: |
+              printStackTrace
+          - pattern: |
+              printStackTrace(...)
+      - pattern-not: $Log.$f("..."+ ex.message)
+      - pattern-not: $Log.$f("..."+ e.message)
+      - pattern-not: $Log.$f("..."+ printStackTrace)
+      - metavariable-regex:
+          metavariable: $f
+          regex: (debug|info|warning)$
+      - metavariable-regex:
+          metavariable: $LOG
+          regex: (Log|LOG|log)$
+    message: Found Exception messages leaked in response Please check 
+    severity: WARNING
+    languages:
+      [generic]
+    metadata:
+      cwe:
+        - "CWE-200: Exposure of Sensitive Information to an Unauthorized Actor"
+      category: security
+      confidence: LOW
+      subcategory:
+        - audit
+      likelihood: LOW
+      impact: HIGH
+
+
+
